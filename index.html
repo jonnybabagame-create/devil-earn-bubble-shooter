@@ -3,41 +3,51 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ffffff">
 <title>Devil Earn Bubble Shooter</title>
+
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:system-ui,Arial,sans-serif;background:#fff;color:#111}
 button{font:inherit;cursor:pointer}
-.page{min-height:100vh;background:radial-gradient(circle at 70% 40%,#fff0f1,#fff 60%);overflow:hidden}
-header{display:flex;justify-content:space-between;align-items:center;padding:18px 20px}
-.logo{font-weight:950;font-size:20px}.logo span{color:#e52535}
-.music{background:#fff;border:1px solid #eee;padding:10px 14px;border-radius:30px;font-weight:700}
-.home{max-width:850px;margin:auto;padding:20px 22px 45px;text-align:center}
-.hero{width:220px;height:230px;object-fit:contain;filter:drop-shadow(0 12px 15px #0002)}
-.tag{display:inline-block;color:#e52535;background:#fff0f1;border:1px solid #ffdadd;padding:8px 15px;border-radius:30px;font-size:12px;font-weight:800;margin:12px}
-h1{font-size:clamp(42px,9vw,65px);line-height:.98;letter-spacing:-3px;margin:12px 0}
+.page{min-height:100vh;background:radial-gradient(circle at 75% 40%,#ffe9eb,#fff 65%);overflow:hidden}
+header{display:flex;justify-content:space-between;align-items:center;padding:17px 18px}
+.logo{font-size:20px;font-weight:950}
+.logo span{color:#e52535}
+.music{border:1px solid #eee;background:white;padding:10px 13px;border-radius:25px;font-weight:750}
+.home{text-align:center;max-width:650px;margin:auto;padding:10px 20px 40px}
+.hero-wrap{height:260px;display:flex;align-items:center;justify-content:center;position:relative}
+.hero-glow{position:absolute;width:240px;height:240px;background:white;border-radius:50%;box-shadow:0 15px 55px #e5253518,0 15px 30px #0001}
+.hero{position:relative;width:230px;height:255px;object-fit:contain;filter:drop-shadow(0 14px 12px #0002);animation:float 3s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.tag{display:inline-block;background:#fff0f1;color:#e52535;border:1px solid #ffdadd;padding:8px 14px;border-radius:25px;font-size:11px;font-weight:850;margin:12px}
+h1{font-size:clamp(42px,9vw,64px);line-height:.98;letter-spacing:-3px;margin:12px}
 h1 span{color:#e52535}
-.desc{color:#777;line-height:1.6;margin:18px auto;max-width:450px}
-.primary{border:0;background:#e52535;color:white;font-weight:850;padding:15px 25px;border-radius:13px;box-shadow:0 8px 22px #e5253538}
-.primary:active{transform:scale(.97)}
-.secondary{border:1px solid #ddd;background:white;padding:12px 18px;border-radius:12px;font-weight:700}
-.note{font-size:11px;color:#999;margin-top:12px}
-#game{display:none;max-width:520px;margin:auto;padding:8px 12px 25px}
-.gamehead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-.stat{background:white;border:1px solid #eee;border-radius:12px;padding:9px 12px;font-size:13px;font-weight:800;box-shadow:0 3px 12px #00008}
+.desc{color:#777;line-height:1.65;margin:15px auto 22px;max-width:440px}
+.primary{background:#e52535;color:white;border:0;border-radius:13px;padding:15px 24px;font-weight:850;box-shadow:0 8px 22px #e5253535}
+.primary:active,.secondary:active{transform:scale(.97)}
+.note{color:#999;font-size:11px;margin-top:12px}
+#game{display:none;max-width:510px;margin:auto;padding:5px 12px 25px}
+.gamehead{display:flex;justify-content:space-between;align-items:center;gap:5px;margin:8px 0 12px}
+.stat{background:white;border:1px solid #eee;border-radius:11px;padding:9px 10px;font-size:12px;font-weight:850;box-shadow:0 3px 12px #00008}
 .stat span{color:#e52535}
-#board{display:block;width:100%;max-width:420px;height:auto;margin:auto;background:linear-gradient(#fff,#fff8f8);border:1px solid #f1dfe1;border-radius:18px;box-shadow:0 10px 30px #00012;touch-action:none}
-.gamebuttons{display:flex;justify-content:center;gap:10px;margin:13px}
-.hint{text-align:center;color:#777;font-size:12px;margin:8px}
+#board{display:block;width:100%;height:auto;max-width:420px;margin:auto;border:1px solid #f0dfe0;border-radius:17px;background:#fffafa;box-shadow:0 10px 30px #00012;touch-action:none}
+.controls{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:13px 0}
+.secondary{border:1px solid #ddd;background:white;border-radius:11px;padding:11px 15px;font-size:12px;font-weight:800}
+.swap{background:#171717;color:white;border-color:#171717}
+.hint{text-align:center;color:#777;font-size:12px;margin:5px}
+.dialogue{margin:12px auto;background:white;border:1px solid #eee;border-left:4px solid #e52535;border-radius:12px;padding:12px 14px;font-size:13px;color:#444;box-shadow:0 5px 18px #00008}
+.dialogue b{color:#e52535;display:block;margin-bottom:4px}
 .overlay{display:none;position:fixed;inset:0;background:#0009;z-index:10;align-items:center;justify-content:center;padding:20px}
-.modal{background:white;border-radius:20px;padding:27px 22px;text-align:center;max-width:340px;width:100%;box-shadow:0 15px 60px #0004}
-.modal h2{font-size:28px;margin-bottom:10px}.modal p{color:#666;margin:8px 0 20px}
+.modal{background:white;border-radius:20px;padding:25px 20px;text-align:center;max-width:340px;width:100%;box-shadow:0 15px 60px #0004}
+.modal h2{font-size:27px;margin:12px 0 8px}
+.modal p{color:#666;margin:8px 0 20px;line-height:1.5}
+.modal img{width:115px;height:125px;object-fit:contain;animation:float 2s infinite}
 .modal .primary{width:100%}
-#loginNote{font-size:11px;color:#999;margin-top:12px}
 </style>
 </head>
+
 <body>
 <div class="page">
 <header>
@@ -46,35 +56,41 @@ h1 span{color:#e52535}
 </header>
 
 <section class="home" id="home">
- <img class="hero" src="assets/character.png" alt="Game character">
- <div><span class="tag">✦ ANIME BUBBLE ADVENTURE</span></div>
+ <div class="hero-wrap">
+  <div class="hero-glow"></div>
+  <img class="hero" src="assets/character.png" alt="Devil character">
+ </div>
+ <span class="tag">✦ ANIME BUBBLE ADVENTURE</span>
  <h1>DEVIL<br><span>BUBBLE</span><br>SHOOTER</h1>
- <p class="desc">Aim carefully. Match the bubbles. Complete challenging levels and collect coins on your journey.</p>
+ <p class="desc">Think smart. Aim carefully. Match the bubbles and conquer 100 challenging levels!</p>
  <button class="primary" id="playBtn">▶ &nbsp; PLAY GAME</button>
- <p class="note">Your adventure begins here.</p>
- <p id="loginNote">Google Login will be connected in the next step.</p>
+ <p class="note">100 LEVELS • CHALLENGE YOUR BRAIN</p>
+ <div class="dialogue"><b>DEVIL CHARACTER</b>Are you ready? Let's see how far you can go!</div>
 </section>
 
 <section id="game">
  <div class="gamehead">
   <button class="secondary" id="homeBtn">← Home</button>
   <div class="stat">LEVEL <span id="levelText">1</span></div>
-  <div class="stat">COINS <span id="coinText">0</span> 🪙</div>
+  <div class="stat">🪙 <span id="coinText">0</span></div>
  </div>
  <canvas id="board" width="420" height="640"></canvas>
- <p class="hint">Aim with your finger and release to shoot.</p>
- <div class="gamebuttons">
-  <button class="secondary" id="restartBtn">↻ Restart</button>
-  <button class="secondary" id="soundBtn">Sound: ON</button>
+ <p class="hint">Drag to aim. Release to shoot.</p>
+ <div class="controls">
+  <button class="secondary swap" id="swapBtn">⇄ SWAP BUBBLE</button>
+  <button class="secondary" id="restartBtn">↻ RESTART</button>
+  <button class="secondary" id="soundBtn">SOUND: ON</button>
  </div>
+ <div class="dialogue"><b>DEVIL CHARACTER</b><span id="gameDialogue">Let's pop some bubbles!</span></div>
 </section>
 </div>
 
 <div class="overlay" id="overlay">
  <div class="modal">
-  <h2 id="modalTitle">LEVEL COMPLETE!</h2>
-  <p id="modalText">You earned coins!</p>
-  <button class="primary" id="modalBtn">NEXT LEVEL</button>
+  <img src="assets/character.png" alt="Character">
+  <h2 id="modalTitle">WOW!</h2>
+  <p id="modalText"></p>
+  <button class="primary" id="modalBtn">CONTINUE</button>
  </div>
 </div>
 
@@ -83,179 +99,271 @@ h1 span{color:#e52535}
 <script>
 const $=id=>document.getElementById(id);
 const canvas=$("board"),ctx=canvas.getContext("2d");
-const colors=["#e52535","#171717","#777777","#bbbbbb"];
-const R=17, STEPX=38, STEPY=34, STARTX=24, STARTY=48;
-let level=1,coins=Number(localStorage.getItem("devilCoins")||0);
-let grid=[],shot=null,aim={x:210,y:300},current="",next="";
-let moving=false,gameOver=false,soundOn=true,shots=0;
-let audioCtx=null;
 
-function randomColor(){return colors[Math.floor(Math.random()*colors.length)]}
-function pos(r,c){return{x:STARTX+c*STEPX+(r%2)*STEPX/2,y:STARTY+r*STEPY}}
-function valid(r,c){return r>=0&&r<16&&c>=0&&c<10}
-function getNeighbors(r,c){
+const PALETTE=[
+ "#e52535","#171717","#777777","#bdbdbd",
+ "#ff8a00","#2266e8","#8c3bd9","#17a77a"
+];
+
+const R=16.5,DX=36.5,DY=32.5;
+const LEFT=28,TOP=45,COLS=10,ROWS=17;
+
+let level=1;
+let coins=Number(localStorage.getItem("devilCoins")||0);
+let grid=[],current="",next="",shot=null;
+let moving=false,gameOver=false,shots=0;
+let aim={x:210,y:250};
+let soundOn=true,audioCtx=null;
+
+function colorCount(){
+ if(level<=2)return 4;
+ if(level<=5)return 5;
+ if(level<=10)return 6;
+ if(level<=25)return 7;
+ return 8;
+}
+function randomColor(){
+ let n=colorCount();
+ return PALETTE[Math.floor(Math.random()*n)];
+}
+function position(r,c){
+ return{x:LEFT+c*DX+(r%2)*DX/2,y:TOP+r*DY};
+}
+function valid(r,c){return r>=0&&r<ROWS&&c>=0&&c<COLS}
+
+function neighbors(r,c){
  let a=[[r,c-1],[r,c+1]];
  if(r%2===0)a.push([r-1,c-1],[r-1,c],[r+1,c-1],[r+1,c]);
  else a.push([r-1,c],[r-1,c+1],[r+1,c],[r+1,c+1]);
- return a.filter(([rr,cc])=>valid(rr,cc));
+ return a.filter(p=>valid(p[0],p[1]));
 }
+
 function createLevel(){
- grid=Array.from({length:16},()=>Array(10).fill(null));
- let rows=Math.min(4+Math.floor((level-1)/8),10);
- let count=Math.min(3+Math.floor((level-1)/20),4);
- let available=colors.slice(0,count);
+ grid=Array.from({length:ROWS},()=>Array(COLS).fill(null));
+ let rows;
+ if(level<=5)rows=12;
+ else if(level<=10)rows=13;
+ else if(level<=25)rows=14;
+ else rows=15;
+
+ let n=colorCount();
  for(let r=0;r<rows;r++){
-  for(let c=0;c<10;c++){
-   if(Math.random()<(level<6?.88:.95))
-    grid[r][c]=available[Math.floor(Math.random()*available.length)];
+  for(let c=0;c<COLS;c++){
+   let chance=level<=5?.98:level<=25?.96:.94;
+   if(Math.random()<chance){
+    grid[r][c]=PALETTE[Math.floor(Math.random()*n)];
+   }
   }
  }
- current=randomColor();next=randomColor();
- moving=false;shot=null;gameOver=false;shots=0;
+ current=randomColor();
+ next=randomColor();
+ shots=0;shot=null;moving=false;gameOver=false;
  $("levelText").textContent=level;
  $("coinText").textContent=coins;
+ $("gameDialogue").textContent="Think before every shot. Good luck!";
  draw();
 }
-function drawBubble(x,y,color,r=R){
+
+function bubble(x,y,color,r=R){
  ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);
  ctx.fillStyle=color;ctx.fill();
- ctx.lineWidth=2;ctx.strokeStyle="#0002";ctx.stroke();
+ ctx.strokeStyle="#0003";ctx.lineWidth=1.5;ctx.stroke();
  ctx.beginPath();ctx.arc(x-5,y-6,4,0,Math.PI*2);
  ctx.fillStyle="#ffffff80";ctx.fill();
 }
+
+function rayEnd(){
+ let x=210,y=590;
+ let dx=aim.x-210,dy=aim.y-590;
+ let len=Math.hypot(dx,dy)||1;
+ dx/=len;dy/=len;
+ if(dy>-.08)return{x,y};
+ for(let i=0;i<700;i++){
+  x+=dx*3;y+=dy*3;
+  if(x< R+1){x=R+1;dx=Math.abs(dx)}
+  if(x>420-R-1){x=420-R-1;dx=-Math.abs(dx)}
+  if(y<25)break;
+ }
+ return{x,y};
+}
+
 function draw(){
  ctx.clearRect(0,0,420,640);
- // ceiling
+ ctx.fillStyle="#fffafa";ctx.fillRect(0,0,420,640);
  ctx.strokeStyle="#e9dfe0";ctx.setLineDash([5,6]);
- ctx.beginPath();ctx.moveTo(0,30);ctx.lineTo(420,30);ctx.stroke();ctx.setLineDash([]);
- // bubbles
- for(let r=0;r<16;r++)for(let c=0;c<10;c++){
-  if(grid[r][c]){let p=pos(r,c);drawBubble(p.x,p.y,grid[r][c])}
- }
- // aim line
- if(!moving&&!gameOver){
-  let dx=aim.x-210,dy=aim.y-590;
-  let len=Math.hypot(dx,dy)||1;
-  if(dy<0){
-   ctx.setLineDash([5,7]);ctx.strokeStyle="#e5253580";ctx.lineWidth=2;
-   ctx.beginPath();ctx.moveTo(210,590);ctx.lineTo(210+dx/len*180,590+dy/len*180);ctx.stroke();ctx.setLineDash([]);
+ ctx.beginPath();ctx.moveTo(0,27);ctx.lineTo(420,27);ctx.stroke();
+ ctx.setLineDash([]);
+
+ for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){
+  if(grid[r][c]){
+   let p=position(r,c);bubble(p.x,p.y,grid[r][c]);
   }
  }
- drawBubble(210,590,current,18);
- drawBubble(260,590,next,13);
- ctx.fillStyle="#555";ctx.font="11px system-ui";ctx.textAlign="center";ctx.fillText("NEXT",260,615);
+ if(!moving&&!gameOver){
+  let end=rayEnd();
+  ctx.strokeStyle="#e52535aa";ctx.lineWidth=2;
+  ctx.setLineDash([6,6]);ctx.beginPath();
+  ctx.moveTo(210,590);ctx.lineTo(end.x,end.y);ctx.stroke();
+  ctx.setLineDash([]);
+ }
+ bubble(210,590,current,18);
+ bubble(270,590,next,14);
+ ctx.fillStyle="#555";ctx.font="bold 11px system-ui";
+ ctx.textAlign="center";ctx.fillText("NEXT",270,617);
+ if(shot)bubble(shot.x,shot.y,shot.color);
 }
-function playPop(){
+
+function soundPop(){
  if(!soundOn)return;
  try{
   audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();
   let o=audioCtx.createOscillator(),g=audioCtx.createGain();
-  o.type="sine";o.frequency.value=520;g.gain.value=.07;
+  o.type="sine";o.frequency.value=540;g.gain.value=.06;
   o.connect(g);g.connect(audioCtx.destination);o.start();
-  g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+.12);
-  o.stop(audioCtx.currentTime+.13);
+  g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+.13);
+  o.stop(audioCtx.currentTime+.14);
  }catch(e){}
 }
+
 function findMatch(r,c,color){
  let found=[],seen=new Set(),stack=[[r,c]];
  while(stack.length){
   let [rr,cc]=stack.pop(),key=rr+","+cc;
   if(seen.has(key)||!valid(rr,cc)||grid[rr][cc]!==color)continue;
   seen.add(key);found.push([rr,cc]);
-  getNeighbors(rr,cc).forEach(p=>stack.push(p));
+  neighbors(rr,cc).forEach(p=>stack.push(p));
  }
  return found;
 }
+
 function dropFloating(){
  let connected=new Set(),stack=[];
- for(let c=0;c<10;c++)if(grid[0][c])stack.push([0,c]);
+ for(let c=0;c<COLS;c++)if(grid[0][c])stack.push([0,c]);
  while(stack.length){
   let [r,c]=stack.pop(),key=r+","+c;
   if(connected.has(key)||!grid[r][c])continue;
   connected.add(key);
-  getNeighbors(r,c).forEach(p=>stack.push(p));
+  neighbors(r,c).forEach(p=>stack.push(p));
  }
  let dropped=0;
- for(let r=0;r<16;r++)for(let c=0;c<10;c++){
-  if(grid[r][c]&&!connected.has(r+","+c)){grid[r][c]=null;dropped++}
+ for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){
+  if(grid[r][c]&&!connected.has(r+","+c)){
+   grid[r][c]=null;dropped++;
+  }
  }
  return dropped;
 }
+
+function swapBubble(){
+ if(moving||gameOver)return;
+ [current,next]=[next,current];
+ $("gameDialogue").textContent="Bubble switched! Choose your target.";
+ draw();
+}
+
 function shoot(){
  if(moving||gameOver)return;
  let dx=aim.x-210,dy=aim.y-590;
- if(dy>=-10)return;
+ if(dy>=-8)return;
  let len=Math.hypot(dx,dy)||1;
  shot={x:210,y:590,vx:dx/len*8,vy:dy/len*8,color:current};
- moving=true;current=next;next=randomColor();
+ moving=true;
+ current=next;next=randomColor();
  animateShot();
 }
+
 function animateShot(){
  if(!shot)return;
  shot.x+=shot.vx;shot.y+=shot.vy;
  if(shot.x<R||shot.x>420-R)shot.vx*=-1;
- let hit=shot.y<R+25;
- for(let r=0;r<16&&!hit;r++)for(let c=0;c<10;c++){
-  if(grid[r][c]){
-   let p=pos(r,c);
-   if(Math.hypot(p.x-shot.x,p.y-shot.y)<R*2-1){hit=true;break}
+ let hit=shot.y<25;
+ for(let r=0;r<ROWS&&!hit;r++){
+  for(let c=0;c<COLS;c++){
+   if(grid[r][c]){
+    let p=position(r,c);
+    if(Math.hypot(p.x-shot.x,p.y-shot.y)<R*2-1){hit=true;break}
+   }
   }
  }
- if(hit||shot.y<25){
+ if(hit){
   let best=null,dist=Infinity;
-  for(let r=0;r<16;r++)for(let c=0;c<10;c++){
+  for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){
    if(!grid[r][c]){
-    let p=pos(r,c),d=Math.hypot(p.x-shot.x,p.y-shot.y);
+    let p=position(r,c);
+    let d=Math.hypot(p.x-shot.x,p.y-shot.y);
     if(d<dist){dist=d;best=[r,c]}
    }
   }
   if(best){
-   let [r,c]=best;grid[r][c]=shot.color;
+   let [r,c]=best;
+   grid[r][c]=shot.color;
    let matches=findMatch(r,c,shot.color);
    if(matches.length>=3){
     matches.forEach(([rr,cc])=>grid[rr][cc]=null);
-    dropFloating();playPop();
+    let dropped=dropFloating();
+    soundPop();
+    $("gameDialogue").textContent="WOW! "+(matches.length+dropped)+" bubbles popped!";
+   }else{
+    $("gameDialogue").textContent="Keep thinking! Find a bigger match.";
    }
   }
   shot=null;moving=false;shots++;
   checkResult();draw();return;
  }
  draw();
- drawBubble(shot.x,shot.y,shot.color);
  requestAnimationFrame(animateShot);
 }
+
 function checkResult(){
  let remaining=grid.flat().filter(Boolean).length;
  if(remaining===0){winLevel();return}
- let low=false;
- for(let r=0;r<16;r++)for(let c=0;c<10;c++)
-  if(grid[r][c]&&pos(r,c).y>520)low=true;
- if(low||shots>=70){showModal("TRY AGAIN","The bubbles reached the bottom. Try this level again.","RETRY",createLevel);gameOver=true}
-}
-function reward(){
- let rewardCoins=level<=10?5:level<=50?10:15;
- let key="devilLevelPaid"+level;
- if(!localStorage.getItem(key)){
-  coins+=rewardCoins;localStorage.setItem(key,"yes");
-  localStorage.setItem("devilCoins",coins);
-  return rewardCoins;
+ let bottom=false;
+ for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){
+  if(grid[r][c]&&position(r,c).y>525)bottom=true;
  }
- return 0;
+ if(bottom||shots>=85){
+  gameOver=true;
+  showModal("TRY AGAIN!","No worries! Learn from this round and try again.","RETRY",createLevel);
+ }
 }
+
+function reward(){
+ let amount=level<=10?5:level<=50?10:15;
+ let key="devilRewardLevel"+level;
+ if(localStorage.getItem(key))return 0;
+ coins+=amount;
+ localStorage.setItem(key,"yes");
+ localStorage.setItem("devilCoins",coins);
+ return amount;
+}
+
 function winLevel(){
  gameOver=true;
  let earned=reward();
  $("coinText").textContent=coins;
- showModal("LEVEL COMPLETE!","You earned "+earned+" coins! 🪙","NEXT LEVEL",()=>{
-  level=Math.min(100,level+1);createLevel();
- });
+ localStorage.setItem("devilLevel",Math.min(100,level+1));
+ if(level>=100){
+  showModal("YOU ARE A LEGEND!","You completed all 100 levels! Coins earned: "+earned,"PLAY AGAIN",()=>{
+   level=1;createLevel();
+  });
+ }else{
+  showModal("WOW! LEVEL COMPLETE!","Amazing! You earned "+earned+" coins. Get ready for a harder level!","NEXT LEVEL",()=>{
+   level++;createLevel();
+  });
+ }
 }
-function showModal(title,msg,btn,action){
- $("modalTitle").textContent=title;$("modalText").textContent=msg;
- $("modalBtn").textContent=btn;
+
+function showModal(title,message,button,action){
+ $("modalTitle").textContent=title;
+ $("modalText").textContent=message;
+ $("modalBtn").textContent=button;
  $("overlay").style.display="flex";
- $("modalBtn").onclick=()=>{$("overlay").style.display="none";action()};
+ $("modalBtn").onclick=()=>{
+  $("overlay").style.display="none";
+  action();
+ };
 }
+
 function pointer(e){
  let rect=canvas.getBoundingClientRect();
  aim.x=(e.clientX-rect.left)*420/rect.width;
@@ -263,25 +371,41 @@ function pointer(e){
  if(aim.y>575)aim.y=575;
  draw();
 }
-canvas.addEventListener("pointermove",e=>{if(!moving&&!gameOver)pointer(e)});
-canvas.addEventListener("pointerdown",e=>{if(!moving&&!gameOver)pointer(e)});
-canvas.addEventListener("pointerup",e=>{if(!moving&&!gameOver){pointer(e);shoot()}});
+
+canvas.addEventListener("pointermove",e=>{
+ if(!moving&&!gameOver)pointer(e);
+});
+canvas.addEventListener("pointerdown",e=>{
+ if(!moving&&!gameOver)pointer(e);
+});
+canvas.addEventListener("pointerup",e=>{
+ if(!moving&&!gameOver){pointer(e);shoot()}
+});
+
+$("swapBtn").onclick=swapBubble;
+$("restartBtn").onclick=createLevel;
+$("homeBtn").onclick=()=>{
+ $("game").style.display="none";
+ $("home").style.display="block";
+};
 $("playBtn").onclick=()=>{
- $("home").style.display="none";$("game").style.display="block";
+ $("home").style.display="none";
+ $("game").style.display="block";
  level=Number(localStorage.getItem("devilLevel")||1);
+ if(level>100)level=100;
  createLevel();
 };
-$("homeBtn").onclick=()=>{
- $("game").style.display="none";$("home").style.display="block";
-};
-$("restartBtn").onclick=()=>createLevel();
 $("soundBtn").onclick=()=>{
- soundOn=!soundOn;$("soundBtn").textContent="Sound: "+(soundOn?"ON":"OFF");
+ soundOn=!soundOn;
+ $("soundBtn").textContent="SOUND: "+(soundOn?"ON":"OFF");
 };
 $("musicBtn").onclick=()=>{
  let m=$("music");
- if(m.paused){m.play().then(()=>$("musicBtn").textContent="♫ MUSIC ON").catch(()=>{});}
- else{m.pause();$("musicBtn").textContent="♫ MUSIC OFF";}
+ if(m.paused){
+  m.play().then(()=>$("musicBtn").textContent="♫ MUSIC ON").catch(()=>{});
+ }else{
+  m.pause();$("musicBtn").textContent="♫ MUSIC OFF";
+ }
 };
 $("coinText").textContent=coins;
 </script>
