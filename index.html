@@ -3,348 +3,287 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#ffffff">
-<title>Devil Earn - Bubble Shooter</title>
-
+<title>Devil Earn Bubble Shooter</title>
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    font-family: Inter, system-ui, Arial, sans-serif;
-    background: #ffffff;
-    color: #111111;
-    min-height: 100vh;
-    overflow-x: hidden;
-}
-
-.page {
-    min-height: 100vh;
-    position: relative;
-    overflow: hidden;
-    background:
-        radial-gradient(circle at 75% 40%,
-        rgba(255, 225, 225, 0.9) 0%,
-        rgba(255,255,255,0) 48%),
-        #ffffff;
-}
-
-.topbar {
-    width: 100%;
-    padding: 20px 22px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    position: relative;
-    z-index: 5;
-}
-
-.logo {
-    font-size: 19px;
-    font-weight: 900;
-    letter-spacing: -0.8px;
-}
-
-.logo span {
-    color: #e52535;
-}
-
-.music-btn {
-    border: 1px solid #eeeeee;
-    background: #ffffff;
-    padding: 10px 15px;
-    border-radius: 30px;
-    font-size: 12px;
-    font-weight: 700;
-    color: #111;
-    box-shadow: 0 5px 18px rgba(0,0,0,0.07);
-    cursor: pointer;
-}
-
-.main {
-    max-width: 1000px;
-    width: 100%;
-    margin: auto;
-    min-height: calc(100vh - 75px);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 20px 30px 60px;
-    gap: 20px;
-    position: relative;
-    z-index: 2;
-}
-
-.content {
-    flex: 1;
-    max-width: 470px;
-    z-index: 3;
-}
-
-.tag {
-    display: inline-block;
-    background: #fff0f1;
-    color: #df2434;
-    border: 1px solid #ffd7db;
-    border-radius: 30px;
-    padding: 8px 14px;
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 1px;
-    margin-bottom: 22px;
-}
-
-h1 {
-    font-size: clamp(42px, 8vw, 68px);
-    line-height: 0.98;
-    letter-spacing: -3px;
-    font-weight: 950;
-    margin-bottom: 18px;
-}
-
-h1 span {
-    color: #e52535;
-}
-
-.description {
-    color: #666666;
-    font-size: 15px;
-    line-height: 1.7;
-    max-width: 370px;
-    margin-bottom: 27px;
-}
-
-.dialogue {
-    background: #ffffff;
-    border: 1px solid #eeeeee;
-    border-left: 4px solid #e52535;
-    padding: 15px 17px;
-    border-radius: 12px;
-    box-shadow: 0 9px 30px rgba(0,0,0,0.06);
-    margin-bottom: 25px;
-    font-size: 13px;
-    line-height: 1.6;
-    color: #333333;
-}
-
-.dialogue strong {
-    color: #e52535;
-    display: block;
-    margin-bottom: 4px;
-}
-
-.login-btn {
-    width: 100%;
-    max-width: 330px;
-    padding: 16px;
-    border: none;
-    border-radius: 12px;
-    background: #e52535;
-    color: #ffffff;
-    font-size: 15px;
-    font-weight: 800;
-    cursor: pointer;
-    box-shadow: 0 9px 22px rgba(229,37,53,0.25);
-    transition: 0.2s;
-}
-
-.login-btn:active {
-    transform: scale(0.97);
-}
-
-.login-btn:hover {
-    background: #c91829;
-}
-
-.login-note {
-    margin-top: 12px;
-    font-size: 11px;
-    color: #999999;
-}
-
-.character-area {
-    flex: 1;
-    min-width: 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    position: relative;
-}
-
-.glow {
-    width: min(390px, 75vw);
-    height: min(390px, 75vw);
-    border-radius: 50%;
-    background: rgba(255,255,255,0.9);
-    box-shadow:
-        0 0 65px rgba(229,37,53,0.10),
-        0 25px 65px rgba(0,0,0,0.08);
-    position: absolute;
-}
-
-.character {
-    width: 100%;
-    max-width: 390px;
-    max-height: 570px;
-    object-fit: contain;
-    position: relative;
-    z-index: 2;
-    filter: drop-shadow(0 20px 20px rgba(0,0,0,0.16));
-    animation: float 4s ease-in-out infinite;
-}
-
-@keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-10px); }
-}
-
-.bottom-text {
-    text-align: center;
-    color: #aaaaaa;
-    font-size: 10px;
-    padding: 12px;
-    letter-spacing: 1px;
-}
-
-@media (max-width: 700px) {
-    .main {
-        flex-direction: column-reverse;
-        text-align: center;
-        padding: 10px 22px 30px;
-        gap: 5px;
-    }
-
-    .content {
-        width: 100%;
-    }
-
-    .character-area {
-        width: 100%;
-        height: 310px;
-        flex: none;
-    }
-
-    .character {
-        max-height: 310px;
-        max-width: 280px;
-    }
-
-    .glow {
-        width: 260px;
-        height: 260px;
-    }
-
-    h1 {
-        font-size: 46px;
-    }
-
-    .description {
-        margin-left: auto;
-        margin-right: auto;
-    }
-
-    .login-btn {
-        max-width: 100%;
-    }
-
-    .dialogue {
-        text-align: left;
-    }
-}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,Arial,sans-serif;background:#fff;color:#111}
+button{font:inherit;cursor:pointer}
+.page{min-height:100vh;background:radial-gradient(circle at 70% 40%,#fff0f1,#fff 60%);overflow:hidden}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 20px}
+.logo{font-weight:950;font-size:20px}.logo span{color:#e52535}
+.music{background:#fff;border:1px solid #eee;padding:10px 14px;border-radius:30px;font-weight:700}
+.home{max-width:850px;margin:auto;padding:20px 22px 45px;text-align:center}
+.hero{width:220px;height:230px;object-fit:contain;filter:drop-shadow(0 12px 15px #0002)}
+.tag{display:inline-block;color:#e52535;background:#fff0f1;border:1px solid #ffdadd;padding:8px 15px;border-radius:30px;font-size:12px;font-weight:800;margin:12px}
+h1{font-size:clamp(42px,9vw,65px);line-height:.98;letter-spacing:-3px;margin:12px 0}
+h1 span{color:#e52535}
+.desc{color:#777;line-height:1.6;margin:18px auto;max-width:450px}
+.primary{border:0;background:#e52535;color:white;font-weight:850;padding:15px 25px;border-radius:13px;box-shadow:0 8px 22px #e5253538}
+.primary:active{transform:scale(.97)}
+.secondary{border:1px solid #ddd;background:white;padding:12px 18px;border-radius:12px;font-weight:700}
+.note{font-size:11px;color:#999;margin-top:12px}
+#game{display:none;max-width:520px;margin:auto;padding:8px 12px 25px}
+.gamehead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.stat{background:white;border:1px solid #eee;border-radius:12px;padding:9px 12px;font-size:13px;font-weight:800;box-shadow:0 3px 12px #00008}
+.stat span{color:#e52535}
+#board{display:block;width:100%;max-width:420px;height:auto;margin:auto;background:linear-gradient(#fff,#fff8f8);border:1px solid #f1dfe1;border-radius:18px;box-shadow:0 10px 30px #00012;touch-action:none}
+.gamebuttons{display:flex;justify-content:center;gap:10px;margin:13px}
+.hint{text-align:center;color:#777;font-size:12px;margin:8px}
+.overlay{display:none;position:fixed;inset:0;background:#0009;z-index:10;align-items:center;justify-content:center;padding:20px}
+.modal{background:white;border-radius:20px;padding:27px 22px;text-align:center;max-width:340px;width:100%;box-shadow:0 15px 60px #0004}
+.modal h2{font-size:28px;margin-bottom:10px}.modal p{color:#666;margin:8px 0 20px}
+.modal .primary{width:100%}
+#loginNote{font-size:11px;color:#999;margin-top:12px}
 </style>
 </head>
-
 <body>
 <div class="page">
+<header>
+ <div class="logo">DEVIL <span>EARN</span></div>
+ <button class="music" id="musicBtn">♫ MUSIC ON</button>
+</header>
 
-    <header class="topbar">
-        <div class="logo">DEVIL <span>EARN</span></div>
-        <button class="music-btn" id="musicButton" onclick="toggleMusic()">
-            ♫ MUSIC ON
-        </button>
-    </header>
+<section class="home" id="home">
+ <img class="hero" src="assets/character.png" alt="Game character">
+ <div><span class="tag">✦ ANIME BUBBLE ADVENTURE</span></div>
+ <h1>DEVIL<br><span>BUBBLE</span><br>SHOOTER</h1>
+ <p class="desc">Aim carefully. Match the bubbles. Complete challenging levels and collect coins on your journey.</p>
+ <button class="primary" id="playBtn">▶ &nbsp; PLAY GAME</button>
+ <p class="note">Your adventure begins here.</p>
+ <p id="loginNote">Google Login will be connected in the next step.</p>
+</section>
 
-    <main class="main">
-
-        <section class="content">
-
-            <div class="tag">✦ ANIME BUBBLE ADVENTURE</div>
-
-            <h1>DEVIL<br><span>BUBBLE</span><br>SHOOTER</h1>
-
-            <p class="description">
-                Aim carefully. Match the bubbles. Complete challenging
-                levels and collect coins on your journey.
-            </p>
-
-            <div class="dialogue">
-                <strong>DEVIL CHARACTER</strong>
-                Ready for the challenge? Let's see how smart you really are!
-            </div>
-
-            <button class="login-btn" onclick="googleLogin()">
-                G  &nbsp; Continue with Google
-            </button>
-
-            <p class="login-note">
-                Your adventure begins here.
-            </p>
-
-        </section>
-
-        <section class="character-area">
-            <div class="glow"></div>
-
-            <img
-                src="assets/character.png"
-                alt="Devil Game Character"
-                class="character"
-            >
-        </section>
-
-    </main>
-
-    <div class="bottom-text">
-        DEVIL EARN BUBBLE SHOOTER &nbsp; • &nbsp; GAME WORLD
-    </div>
-
+<section id="game">
+ <div class="gamehead">
+  <button class="secondary" id="homeBtn">← Home</button>
+  <div class="stat">LEVEL <span id="levelText">1</span></div>
+  <div class="stat">COINS <span id="coinText">0</span> 🪙</div>
+ </div>
+ <canvas id="board" width="420" height="640"></canvas>
+ <p class="hint">Aim with your finger and release to shoot.</p>
+ <div class="gamebuttons">
+  <button class="secondary" id="restartBtn">↻ Restart</button>
+  <button class="secondary" id="soundBtn">Sound: ON</button>
+ </div>
+</section>
 </div>
 
-<audio id="backgroundMusic"
-       src="assets/background-music.mp3"
-       loop>
-</audio>
+<div class="overlay" id="overlay">
+ <div class="modal">
+  <h2 id="modalTitle">LEVEL COMPLETE!</h2>
+  <p id="modalText">You earned coins!</p>
+  <button class="primary" id="modalBtn">NEXT LEVEL</button>
+ </div>
+</div>
+
+<audio id="music" src="assets/background-music.mp3" loop></audio>
 
 <script>
-const music = document.getElementById("backgroundMusic");
-const musicButton = document.getElementById("musicButton");
+const $=id=>document.getElementById(id);
+const canvas=$("board"),ctx=canvas.getContext("2d");
+const colors=["#e52535","#171717","#777777","#bbbbbb"];
+const R=17, STEPX=38, STEPY=34, STARTX=24, STARTY=48;
+let level=1,coins=Number(localStorage.getItem("devilCoins")||0);
+let grid=[],shot=null,aim={x:210,y:300},current="",next="";
+let moving=false,gameOver=false,soundOn=true,shots=0;
+let audioCtx=null;
 
-let musicPlaying = false;
-
-function toggleMusic() {
-    if (!musicPlaying) {
-        music.play().then(() => {
-            musicPlaying = true;
-            musicButton.innerText = "♫ MUSIC ON";
-        }).catch(() => {
-            musicButton.innerText = "♫ TAP AGAIN";
-        });
-    } else {
-        music.pause();
-        musicPlaying = false;
-        musicButton.innerText = "♫ MUSIC OFF";
-    }
+function randomColor(){return colors[Math.floor(Math.random()*colors.length)]}
+function pos(r,c){return{x:STARTX+c*STEPX+(r%2)*STEPX/2,y:STARTY+r*STEPY}}
+function valid(r,c){return r>=0&&r<16&&c>=0&&c<10}
+function getNeighbors(r,c){
+ let a=[[r,c-1],[r,c+1]];
+ if(r%2===0)a.push([r-1,c-1],[r-1,c],[r+1,c-1],[r+1,c]);
+ else a.push([r-1,c],[r-1,c+1],[r+1,c],[r+1,c+1]);
+ return a.filter(([rr,cc])=>valid(rr,cc));
 }
-
-function googleLogin() {
-    alert("Google Login will be connected with Firebase in the next step.");
+function createLevel(){
+ grid=Array.from({length:16},()=>Array(10).fill(null));
+ let rows=Math.min(4+Math.floor((level-1)/8),10);
+ let count=Math.min(3+Math.floor((level-1)/20),4);
+ let available=colors.slice(0,count);
+ for(let r=0;r<rows;r++){
+  for(let c=0;c<10;c++){
+   if(Math.random()<(level<6?.88:.95))
+    grid[r][c]=available[Math.floor(Math.random()*available.length)];
+  }
+ }
+ current=randomColor();next=randomColor();
+ moving=false;shot=null;gameOver=false;shots=0;
+ $("levelText").textContent=level;
+ $("coinText").textContent=coins;
+ draw();
 }
+function drawBubble(x,y,color,r=R){
+ ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);
+ ctx.fillStyle=color;ctx.fill();
+ ctx.lineWidth=2;ctx.strokeStyle="#0002";ctx.stroke();
+ ctx.beginPath();ctx.arc(x-5,y-6,4,0,Math.PI*2);
+ ctx.fillStyle="#ffffff80";ctx.fill();
+}
+function draw(){
+ ctx.clearRect(0,0,420,640);
+ // ceiling
+ ctx.strokeStyle="#e9dfe0";ctx.setLineDash([5,6]);
+ ctx.beginPath();ctx.moveTo(0,30);ctx.lineTo(420,30);ctx.stroke();ctx.setLineDash([]);
+ // bubbles
+ for(let r=0;r<16;r++)for(let c=0;c<10;c++){
+  if(grid[r][c]){let p=pos(r,c);drawBubble(p.x,p.y,grid[r][c])}
+ }
+ // aim line
+ if(!moving&&!gameOver){
+  let dx=aim.x-210,dy=aim.y-590;
+  let len=Math.hypot(dx,dy)||1;
+  if(dy<0){
+   ctx.setLineDash([5,7]);ctx.strokeStyle="#e5253580";ctx.lineWidth=2;
+   ctx.beginPath();ctx.moveTo(210,590);ctx.lineTo(210+dx/len*180,590+dy/len*180);ctx.stroke();ctx.setLineDash([]);
+  }
+ }
+ drawBubble(210,590,current,18);
+ drawBubble(260,590,next,13);
+ ctx.fillStyle="#555";ctx.font="11px system-ui";ctx.textAlign="center";ctx.fillText("NEXT",260,615);
+}
+function playPop(){
+ if(!soundOn)return;
+ try{
+  audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();
+  let o=audioCtx.createOscillator(),g=audioCtx.createGain();
+  o.type="sine";o.frequency.value=520;g.gain.value=.07;
+  o.connect(g);g.connect(audioCtx.destination);o.start();
+  g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+.12);
+  o.stop(audioCtx.currentTime+.13);
+ }catch(e){}
+}
+function findMatch(r,c,color){
+ let found=[],seen=new Set(),stack=[[r,c]];
+ while(stack.length){
+  let [rr,cc]=stack.pop(),key=rr+","+cc;
+  if(seen.has(key)||!valid(rr,cc)||grid[rr][cc]!==color)continue;
+  seen.add(key);found.push([rr,cc]);
+  getNeighbors(rr,cc).forEach(p=>stack.push(p));
+ }
+ return found;
+}
+function dropFloating(){
+ let connected=new Set(),stack=[];
+ for(let c=0;c<10;c++)if(grid[0][c])stack.push([0,c]);
+ while(stack.length){
+  let [r,c]=stack.pop(),key=r+","+c;
+  if(connected.has(key)||!grid[r][c])continue;
+  connected.add(key);
+  getNeighbors(r,c).forEach(p=>stack.push(p));
+ }
+ let dropped=0;
+ for(let r=0;r<16;r++)for(let c=0;c<10;c++){
+  if(grid[r][c]&&!connected.has(r+","+c)){grid[r][c]=null;dropped++}
+ }
+ return dropped;
+}
+function shoot(){
+ if(moving||gameOver)return;
+ let dx=aim.x-210,dy=aim.y-590;
+ if(dy>=-10)return;
+ let len=Math.hypot(dx,dy)||1;
+ shot={x:210,y:590,vx:dx/len*8,vy:dy/len*8,color:current};
+ moving=true;current=next;next=randomColor();
+ animateShot();
+}
+function animateShot(){
+ if(!shot)return;
+ shot.x+=shot.vx;shot.y+=shot.vy;
+ if(shot.x<R||shot.x>420-R)shot.vx*=-1;
+ let hit=shot.y<R+25;
+ for(let r=0;r<16&&!hit;r++)for(let c=0;c<10;c++){
+  if(grid[r][c]){
+   let p=pos(r,c);
+   if(Math.hypot(p.x-shot.x,p.y-shot.y)<R*2-1){hit=true;break}
+  }
+ }
+ if(hit||shot.y<25){
+  let best=null,dist=Infinity;
+  for(let r=0;r<16;r++)for(let c=0;c<10;c++){
+   if(!grid[r][c]){
+    let p=pos(r,c),d=Math.hypot(p.x-shot.x,p.y-shot.y);
+    if(d<dist){dist=d;best=[r,c]}
+   }
+  }
+  if(best){
+   let [r,c]=best;grid[r][c]=shot.color;
+   let matches=findMatch(r,c,shot.color);
+   if(matches.length>=3){
+    matches.forEach(([rr,cc])=>grid[rr][cc]=null);
+    dropFloating();playPop();
+   }
+  }
+  shot=null;moving=false;shots++;
+  checkResult();draw();return;
+ }
+ draw();
+ drawBubble(shot.x,shot.y,shot.color);
+ requestAnimationFrame(animateShot);
+}
+function checkResult(){
+ let remaining=grid.flat().filter(Boolean).length;
+ if(remaining===0){winLevel();return}
+ let low=false;
+ for(let r=0;r<16;r++)for(let c=0;c<10;c++)
+  if(grid[r][c]&&pos(r,c).y>520)low=true;
+ if(low||shots>=70){showModal("TRY AGAIN","The bubbles reached the bottom. Try this level again.","RETRY",createLevel);gameOver=true}
+}
+function reward(){
+ let rewardCoins=level<=10?5:level<=50?10:15;
+ let key="devilLevelPaid"+level;
+ if(!localStorage.getItem(key)){
+  coins+=rewardCoins;localStorage.setItem(key,"yes");
+  localStorage.setItem("devilCoins",coins);
+  return rewardCoins;
+ }
+ return 0;
+}
+function winLevel(){
+ gameOver=true;
+ let earned=reward();
+ $("coinText").textContent=coins;
+ showModal("LEVEL COMPLETE!","You earned "+earned+" coins! 🪙","NEXT LEVEL",()=>{
+  level=Math.min(100,level+1);createLevel();
+ });
+}
+function showModal(title,msg,btn,action){
+ $("modalTitle").textContent=title;$("modalText").textContent=msg;
+ $("modalBtn").textContent=btn;
+ $("overlay").style.display="flex";
+ $("modalBtn").onclick=()=>{$("overlay").style.display="none";action()};
+}
+function pointer(e){
+ let rect=canvas.getBoundingClientRect();
+ aim.x=(e.clientX-rect.left)*420/rect.width;
+ aim.y=(e.clientY-rect.top)*640/rect.height;
+ if(aim.y>575)aim.y=575;
+ draw();
+}
+canvas.addEventListener("pointermove",e=>{if(!moving&&!gameOver)pointer(e)});
+canvas.addEventListener("pointerdown",e=>{if(!moving&&!gameOver)pointer(e)});
+canvas.addEventListener("pointerup",e=>{if(!moving&&!gameOver){pointer(e);shoot()}});
+$("playBtn").onclick=()=>{
+ $("home").style.display="none";$("game").style.display="block";
+ level=Number(localStorage.getItem("devilLevel")||1);
+ createLevel();
+};
+$("homeBtn").onclick=()=>{
+ $("game").style.display="none";$("home").style.display="block";
+};
+$("restartBtn").onclick=()=>createLevel();
+$("soundBtn").onclick=()=>{
+ soundOn=!soundOn;$("soundBtn").textContent="Sound: "+(soundOn?"ON":"OFF");
+};
+$("musicBtn").onclick=()=>{
+ let m=$("music");
+ if(m.paused){m.play().then(()=>$("musicBtn").textContent="♫ MUSIC ON").catch(()=>{});}
+ else{m.pause();$("musicBtn").textContent="♫ MUSIC OFF";}
+};
+$("coinText").textContent=coins;
 </script>
-
 </body>
 </html>
-
